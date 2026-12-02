@@ -9,7 +9,7 @@
  *
  * @wordpress-plugin
  * Plugin Name:       Matomo Site Kit
- * Plugin URI:        https://openmost.com/matomo/extensions/site-kit
+ * Plugin URI:        https://openmost.com/matomo/extensions/matomo-site-kit-for-wordpress
  * Description:       A complete Matomo integration for WordPress with dashboard, data layer and code injection.
  * Version:           2.4.1
  * Requires at least: 6.0

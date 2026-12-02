@@ -255,11 +255,11 @@ Both toggles are independent - enable only what your MTM setup actually uses.
 
 = How do I get support? =
 
-For support, please visit our [GitHub repository](https://github.com/openmost/openmost-site-kit) or contact us through [openmost.com](https://openmost.com).
+For support, please visit our [GitHub repository](https://github.com/openmost/wp-matomo-site-kit) or contact us through [openmost.com](https://openmost.com).
 
 = How can I contribute? =
 
-Contributions are welcome! Visit our [GitHub repository](https://github.com/openmost/openmost-site-kit) to report issues, suggest features, or submit pull requests.
+Contributions are welcome! Visit our [GitHub repository](https://github.com/openmost/wp-matomo-site-kit) to report issues, suggest features, or submit pull requests.
 
 == Screenshots ==
 

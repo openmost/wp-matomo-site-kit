@@ -21,7 +21,7 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: openmost-site-kit.php:12
-msgid "https://openmost.com/matomo/extensions/site-kit"
+msgid "https://openmost.com/matomo/extensions/matomo-site-kit-for-wordpress"
 msgstr ""
 
 #. Description of the plugin
