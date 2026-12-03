@@ -35,6 +35,8 @@ final class MatomoCloudTest extends TestCase {
             'cloud in http'             => array( 'mtm', 'http://acme.matomo.cloud', self::CDN . '/container_AbC123.js' ),
             'CDN as host, container'    => array( 'mtm', self::CDN, self::CDN . '/container_AbC123.js' ),
             'CDN as host, matomo.js'    => array( 'classic', self::CDN . '/matomo.js', self::CDN . '/matomo.js' ),
+            'innocraft, container'      => array( 'mtm', 'https://acme.innocraft.cloud', 'https://cdn.matomo.cloud/acme.innocraft.cloud/container_AbC123.js' ),
+            'innocraft, matomo.js'      => array( 'classic', 'http://acme.innocraft.cloud', 'https://cdn.matomo.cloud/acme.innocraft.cloud/matomo.js' ),
             'custom domain CDN as host' => array( 'mtm', 'https://cdn.matomo.cloud/stats.example.test', 'https://stats.example.test/js/container_AbC123.js' ),
         );
     }

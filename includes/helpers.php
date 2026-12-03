@@ -200,7 +200,7 @@ function omsk_fetch_matomo_api( $param_string ) {
 function omsk_get_matomo_plan() {
     $host = omsk_get_matomo_host();
 
-    if ( ! empty( $host ) && strpos( $host, '.matomo.cloud' ) !== false ) {
+    if ( preg_match( '#^https://[a-z0-9-]+\.(?:matomo|innocraft)\.cloud$#i', $host ) ) {
         return 'cloud';
     }
 
