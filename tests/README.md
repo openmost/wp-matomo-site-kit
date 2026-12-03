@@ -8,6 +8,7 @@ composer install
 vendor/bin/phpunit                         # everything
 vendor/bin/phpunit --testsuite unit        # no WordPress, no database, ~1 s
 vendor/bin/phpunit --testsuite integration # real WordPress site, ~80 s
+node --test js/consent-bridge.test.mjs     # WP Consent API front-end script
 ```
 
 The integration suite builds a throwaway site in `tests/.tmp/site` on top of the

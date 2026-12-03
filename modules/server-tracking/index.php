@@ -72,6 +72,10 @@ function omsk_server_side_track_pageview() {
         return;
     }
 
+    if ( ! omsk_consent_allows_server_tracking( $options ) ) {
+        return;
+    }
+
     // AI chatbots are recorded by the ai-bot-tracking module, never as visits.
     if ( omsk_is_bot() || omsk_is_ai_bot() ) {
         return;

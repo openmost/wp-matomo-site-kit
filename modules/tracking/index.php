@@ -70,6 +70,10 @@ function omsk_inject_noscript_tracker() {
         return;
     }
 
+    if ( ! omsk_consent_allows_noscript( $options ) ) {
+        return;
+    }
+
     // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Output is escaped in omsk_get_noscript_tracker.
     echo omsk_get_noscript_tracker( $host, $id_site, $enable_ai_bot_tracking );
 }

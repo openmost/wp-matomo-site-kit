@@ -149,6 +149,11 @@ class OMSK_WooCommerce_Tracking
             return null;
         }
 
+        if (!omsk_consent_allows_server_tracking($this->options)) {
+            $this->cachedTracker = false;
+            return null;
+        }
+
         $tracker = new MatomoTracker((int) $idSite, $host);
         $enableUserIdTracking = !empty($this->options['omsk-matomo-enable-userid-tracking-field']);
 

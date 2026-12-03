@@ -3,7 +3,7 @@
 Contributors: Openmost
 Requires at least: 6.0
 Tested up to: 7.1.5
-Stable tag: 2.4.1
+Stable tag: 2.5.0
 Tags: matomo, connect, analytics, tracking, ecommerce, gdpr, google analytics alternative, web analytics
 Requires PHP: 8.2
 License: GPL-2.0-or-later
@@ -16,6 +16,8 @@ Complete Matomo Analytics for WordPress: Tag Manager, server-side tracking, WooC
 **Matomo Site Kit** is the ultimate WordPress plugin for integrating [Matomo Analytics](https://matomo.org/) - the leading open-source, privacy-focused alternative to Google Analytics.
 
 Whether you use Matomo Cloud or self-hosted Matomo On-Premise, this plugin provides everything you need for comprehensive website analytics while respecting your visitors' privacy.
+
+Screenshots, setup steps and answers to common questions are on the [Matomo Site Kit for WordPress](https://openmost.com/matomo/extensions/matomo-site-kit-for-wordpress) page.
 
 = Why Choose Matomo Site Kit? =
 
@@ -39,12 +41,14 @@ Choose the tracking method that best fits your needs:
 = Complete Feature List =
 
 **Analytics Dashboard**
+
 * Real-time analytics overview in WordPress admin
 * Visits, page views, bounce rate, and session duration
 * WordPress Dashboard widget for quick stats
 * Per-post and per-page analytics metabox
 
 **WooCommerce Ecommerce Tracking**
+
 * Product view tracking with SKU, name, price, and categories
 * Category page view tracking
 * Add to cart and remove from cart events
@@ -53,6 +57,7 @@ Choose the tracking method that best fits your needs:
 * Works with all three tracking methods
 
 **Site Search Tracking**
+
 * Automatic WordPress search tracking
 * Search keyword capture
 * Category filter detection
@@ -60,6 +65,7 @@ Choose the tracking method that best fits your needs:
 * Zero configuration required
 
 **AI Chatbot Tracking (Matomo 5.7+)**
+
 * On by default, can be switched off in Settings
 * Works with Classic, Tag Manager and server-side tracking: chatbots do not run JavaScript, so WordPress sends the request itself
 * Feeds the AI Assistants > AI Chatbots reports of Matomo, with HTTP status and server time
@@ -67,19 +73,22 @@ Choose the tracking method that best fits your needs:
 * No visit created, no cookie, no Auth Token needed
 
 **Automatic Annotations**
+
 * Create Matomo annotations when content is published
 * Select which post types trigger annotations
 * Customizable format with variables: {post_type}, {title}, {url}, {author}
 * Live preview in settings
 
 **Privacy & GDPR Compliance**
+
 * Consent mode options (requireConsent, requireCookieConsent)
 * Privacy opt-out shortcode [matomo_opt_out]
 * Server-side tracking for cookieless analytics
 * Exclude tracking by user role
-* Compatible with cookie consent plugins
+* WP Consent API support: Matomo follows the choice made in any compatible consent banner, with Classic, Tag Manager and server-side tracking
 
 **Advanced Features**
+
 * User ID tracking with SHA256 hashed email
 * Heartbeat Timer for accurate time-on-page measurement
 * DataLayer integration for Tag Manager (Matomo config + page context: page_type, post_type label, taxonomies, locale, login status, post_id)
@@ -124,6 +133,7 @@ This plugin works seamlessly with both:
 = Configuration =
 
 **Required for all tracking methods:**
+
 * Matomo Host URL (e.g., https://analytics.example.com or https://yoursite.matomo.cloud)
 * Site ID (found in Matomo under Administration > Websites)
 
@@ -134,6 +144,7 @@ This plugin works seamlessly with both:
 * **Server-Side PHP** - Host URL + Site ID + Auth Token
 
 **For Dashboard & Annotations:**
+
 * Auth Token (API key from Matomo under Administration > Personal > Security)
 
 == Frequently Asked Questions ==
@@ -145,6 +156,16 @@ Yes, Matomo Site Kit is 100% free and open source. You can use it with either Ma
 = Is Matomo GDPR compliant? =
 
 Yes, Matomo is designed for privacy and can be configured for full GDPR compliance. With consent mode enabled, no tracking occurs until the visitor gives consent. Server-side tracking can even work without cookies.
+
+= Does it work with my cookie banner? =
+
+Yes, if your banner supports the WP Consent API. Install the free [WP Consent API](https://wordpress.org/plugins/wp-consent-api/) plugin, then:
+
+* **Classic JavaScript** - choose "Require Consent" or "Require Cookie Consent" in Site Kit > Settings. Matomo follows the "statistics" category, no code is needed
+* **Server-Side PHP** - choose "Require Consent", no visit is sent before the visitor accepts.
+* **Tag Manager** - the state is pushed to the dataLayer with the events `cmp_ready` (page load) and `cmp_update` (new choice). Fire your Matomo tag on them when `wp_consent.statistics` equals `granted`
+
+Use the `omsk_consent_api_category` filter to attach Matomo to another category, for example `statistics-anonymous`.
 
 = How is Matomo different from Google Analytics? =
 
@@ -181,6 +202,7 @@ Annotations are notes in Matomo that mark specific dates. This plugin can automa
 The default format is: `New {post_type} published: "{title}"`
 
 Available variables:
+
 * {post_type} - Post type label (e.g., "Post", "Page", "Product")
 * {title} - The post title
 * {url} - The permalink URL
@@ -205,6 +227,7 @@ Yes, the plugin works with all page builders including Elementor, Divi, Beaver B
 Add the shortcode `[matomo_opt_out]` to any page or post. This displays a Matomo opt-out form allowing visitors to opt out of tracking.
 
 Shortcode options:
+
 * `[matomo_opt_out language="en"]` - Set language
 * `[matomo_opt_out show_intro="0"]` - Hide introduction text
 * `[matomo_opt_out background_color="ffffff"]` - Custom background
@@ -255,7 +278,7 @@ Both toggles are independent - enable only what your MTM setup actually uses.
 
 = How do I get support? =
 
-For support, please visit our [GitHub repository](https://github.com/openmost/wp-matomo-site-kit) or contact us through [openmost.com](https://openmost.com).
+For support, please visit our [GitHub repository](https://github.com/openmost/wp-matomo-site-kit) or contact us through [openmost.com](https://openmost.com/contact).
 
 = How can I contribute? =
 
@@ -270,12 +293,29 @@ Contributions are welcome! Visit our [GitHub repository](https://github.com/open
 
 == Changelog ==
 
+= 2.5.0 =
+Release date: 2026-12-03
+
+**Added:**
+
+* WP Consent API support. With Classic tracking and Consent Mode enabled, Matomo follows the "statistics" category of any compatible consent banner, including when the visitor changes their mind
+* Consent Mode for server-side tracking: with "Require Consent" and WP Consent API active, page views, searches and WooCommerce events are only sent for visitors who accepted
+* Tag Manager: `cmp_ready` and `cmp_update` events with the state of every consent category (`wp_consent.statistics`...) when WP Consent API is active
+* Matomo cookies are described to WP Consent API, and Site Health reports Site Kit as compatible once it follows consent
+* `omsk_consent_api_category` filter to attach Matomo to another consent category
+
+**Fixed:**
+
+* Links now point to the renamed GitHub repository (openmost/wp-matomo-site-kit) and to the plugin page on openmost.com
+* Bullet lists on the WordPress.org page
+* The noscript pixel was printed with "Require Consent", so visitors without JavaScript were tracked before any consent
+
 = 2.4.1 =
 Release date: 2026-11-18
 
 **Changed:**
 
-* Plugin URI and Author URI now point to openmost.com, the plugin page is openmost.com/matomo/extensions/site-kit
+* Plugin URI and Author URI now point to openmost.com, the plugin page is openmost.com/matomo/extensions/matomo-site-kit-for-wordpress
 
 = 2.4.0 =
 Release date: 2026-11-18
@@ -424,6 +464,9 @@ Release date: 2023-05-17
 * Initial plugin release
 
 == Upgrade Notice ==
+
+= 2.5.0 =
+WP Consent API support. If that plugin is active and Consent Mode is on "Require Consent", Matomo now follows your consent banner, including server-side tracking.
 
 = 2.4.1 =
 Maintenance release: plugin links now point to openmost.com. No functional change.

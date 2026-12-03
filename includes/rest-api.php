@@ -182,6 +182,10 @@ function omsk_rest_get_settings() {
         'enableMtmPageContext'   => isset($options['omsk-matomo-enable-mtm-page-context-field']) ? (bool) $options['omsk-matomo-enable-mtm-page-context-field'] : false,
         'excludedRoles'          => isset($options['omsk-matomo-excluded-roles-field']) ? (array) $options['omsk-matomo-excluded-roles-field'] : array(),
         'consentMode'            => isset($options['omsk-matomo-consent-mode-field']) ? $options['omsk-matomo-consent-mode-field'] : 'disabled',
+        'wpConsentApi'           => array(
+            'active' => omsk_consent_api_is_active(),
+            'type'   => omsk_consent_api_is_active() ? (string) wp_get_consent_type() : '',
+        ),
         'enableFormTracking'     => isset($options['omsk-matomo-enable-form-tracking-field']) ? (bool) $options['omsk-matomo-enable-form-tracking-field'] : false,
         'trackFormInteractions'  => isset($options['omsk-matomo-track-form-interactions-field']) ? (bool) $options['omsk-matomo-track-form-interactions-field'] : false,
         'formNameAttribute'      => isset($options['omsk-matomo-form-name-attribute-field']) ? $options['omsk-matomo-form-name-attribute-field'] : 'data-matomo-name',

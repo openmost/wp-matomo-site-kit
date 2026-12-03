@@ -255,6 +255,79 @@ const TrackingMethodSelector = ({ value, onChange }) => {
 /**
  * Tracking Tab Content
  */
+const ConsentTypeHint = () => (
+    <p style={{ marginTop: '10px' }}>
+        {__('No consent type is declared in PHP. Either your banner sets it in the browser, or no compatible banner is active: in that case only visitors with a recorded choice are considered.', 'openmost-site-kit')}
+    </p>
+);
+
+// Server-side tracking sets no cookie, so "require_cookie_consent" has no effect there.
+const ConsentModeCard = ({ settings, isServer, onChange }) => {
+    const savedMode = settings.consentMode || 'disabled';
+    const mode = isServer && savedMode === 'require_cookie_consent' ? 'disabled' : savedMode;
+    const { active = false, type = '' } = settings.wpConsentApi || {};
+
+    return (
+        <Card style={{ marginTop: '20px' }}>
+            <CardHeader>
+                <h2>{__('Consent Mode', 'openmost-site-kit')}</h2>
+            </CardHeader>
+            <CardBody>
+                <FormField>
+                    <SelectControl
+                        label={__('Consent Mode', 'openmost-site-kit')}
+                        value={mode}
+                        onChange={onChange}
+                        options={[
+                            { label: __('Disabled - Track all visitors', 'openmost-site-kit'), value: 'disabled' },
+                            { label: __('Require Consent - Wait for consent before tracking', 'openmost-site-kit'), value: 'require_consent' },
+                            ...(isServer ? [] : [
+                                { label: __('Require Cookie Consent - Wait for cookie consent', 'openmost-site-kit'), value: 'require_cookie_consent' },
+                            ]),
+                        ]}
+                        help={__('Configure how the tracking code handles user consent for privacy compliance.', 'openmost-site-kit')}
+                        __nextHasNoMarginBottom
+                        __next40pxDefaultSize
+                    />
+                </FormField>
+
+                {active && mode === 'disabled' && (
+                    <Notice status="warning" isDismissible={false} style={{ marginTop: '15px' }}>
+                        {__('WP Consent API is active, but Matomo ignores your consent banner while Consent Mode is disabled.', 'openmost-site-kit')}
+                    </Notice>
+                )}
+
+                {active && mode !== 'disabled' && (
+                    <Notice status="success" isDismissible={false} style={{ marginTop: '15px' }}>
+                        <p><strong>{__('WP Consent API detected', 'openmost-site-kit')}</strong></p>
+                        <p>{__('Matomo follows the "statistics" category of your consent banner, no code is needed.', 'openmost-site-kit')}</p>
+                        {!type && <ConsentTypeHint />}
+                    </Notice>
+                )}
+
+                {!active && mode !== 'disabled' && isServer && (
+                    <Notice status="warning" isDismissible={false} style={{ marginTop: '15px' }}>
+                        {__('Server-side tracking needs the WP Consent API plugin and a compatible consent banner to know the choice of the visitor. Until WP Consent API is active, all visitors are tracked.', 'openmost-site-kit')}
+                    </Notice>
+                )}
+
+                {!active && mode !== 'disabled' && !isServer && (
+                    <Notice status="info" isDismissible={false} style={{ marginTop: '15px' }}>
+                        <p><strong>{__('How to use consent mode:', 'openmost-site-kit')}</strong></p>
+                        <p>{__('Install the WP Consent API plugin with a compatible consent banner, Matomo then follows the choice of the visitor automatically.', 'openmost-site-kit')}</p>
+                        <p>{__('Without it, when consent is given, call:', 'openmost-site-kit')}</p>
+                        <code style={{ display: 'block', padding: '10px', backgroundColor: '#f6f7f7', marginTop: '10px', borderRadius: '4px' }}>
+                            {mode === 'require_cookie_consent'
+                                ? "_paq.push(['rememberCookieConsentGiven']);"
+                                : "_paq.push(['rememberConsentGiven']);"}
+                        </code>
+                    </Notice>
+                )}
+            </CardBody>
+        </Card>
+    );
+};
+
 const TrackingTab = ({ settings, roles, onSettingsChange, onSave, saving, notice }) => {
     const handleChange = (field, value) => {
         onSettingsChange({ ...settings, [field]: value });
@@ -300,7 +373,6 @@ const TrackingTab = ({ settings, roles, onSettingsChange, onSave, saving, notice
     };
 
     const trackingMethod = getTrackingMethod();
-    const consentModeEnabled = settings.consentMode && settings.consentMode !== 'disabled';
 
     return (
         <>
@@ -396,42 +468,13 @@ const TrackingTab = ({ settings, roles, onSettingsChange, onSave, saving, notice
                 </Card>
             )}
 
-            {/* Classic tracking - Consent Mode (GDPR) */}
-            {trackingMethod === 'classic' && (
-                <Card style={{ marginTop: '20px' }}>
-                    <CardHeader>
-                        <h2>{__('Consent Mode', 'openmost-site-kit')}</h2>
-                    </CardHeader>
-                    <CardBody>
-                        <FormField>
-                            <SelectControl
-                                label={__('Consent Mode', 'openmost-site-kit')}
-                                value={settings.consentMode || 'disabled'}
-                                onChange={(value) => handleChange('consentMode', value)}
-                                options={[
-                                    { label: __('Disabled - Track all visitors', 'openmost-site-kit'), value: 'disabled' },
-                                    { label: __('Require Consent - Wait for consent before tracking', 'openmost-site-kit'), value: 'require_consent' },
-                                    { label: __('Require Cookie Consent - Wait for cookie consent', 'openmost-site-kit'), value: 'require_cookie_consent' },
-                                ]}
-                                help={__('Configure how the tracking code handles user consent for privacy compliance.', 'openmost-site-kit')}
-                                __nextHasNoMarginBottom
-                                __next40pxDefaultSize
-                            />
-                        </FormField>
-
-                        {consentModeEnabled && (
-                            <Notice status="info" isDismissible={false} style={{ marginTop: '15px' }}>
-                                <p><strong>{__('How to use consent mode:', 'openmost-site-kit')}</strong></p>
-                                <p>{__('When consent is given, call:', 'openmost-site-kit')}</p>
-                                <code style={{ display: 'block', padding: '10px', backgroundColor: '#f6f7f7', marginTop: '10px', borderRadius: '4px' }}>
-                                    {settings.consentMode === 'require_cookie_consent'
-                                        ? "_paq.push(['rememberCookieConsentGiven']);"
-                                        : "_paq.push(['rememberConsentGiven']);"}
-                                </code>
-                            </Notice>
-                        )}
-                    </CardBody>
-                </Card>
+            {/* Classic and Server-Side - Consent Mode (GDPR) */}
+            {(trackingMethod === 'classic' || trackingMethod === 'server') && (
+                <ConsentModeCard
+                    settings={settings}
+                    isServer={trackingMethod === 'server'}
+                    onChange={(value) => handleChange('consentMode', value)}
+                />
             )}
 
             {/* Classic tracking - Heartbeat Timer */}
@@ -637,6 +680,19 @@ const TrackingTab = ({ settings, roles, onSettingsChange, onSave, saving, notice
                         <p className="description" style={{ marginTop: '20px' }}>
                             {__('Privacy consent options are managed directly in the Matomo Tag Manager UI.', 'openmost-site-kit')}
                         </p>
+
+                        {settings.wpConsentApi?.active && (
+                            <Notice status="info" isDismissible={false} style={{ marginTop: '15px' }}>
+                                <p><strong>{__('WP Consent API detected', 'openmost-site-kit')}</strong></p>
+                                <p>{__('The choice made in your consent banner is pushed to the dataLayer. Fire your Matomo tag on these events when the category is "granted":', 'openmost-site-kit')}</p>
+                                <ul style={{ marginLeft: '20px', marginTop: '10px' }}>
+                                    <li><code>cmp_ready</code> - {__('Consent state known on page load', 'openmost-site-kit')}</li>
+                                    <li><code>cmp_update</code> - {__('The visitor changed their choice on the page', 'openmost-site-kit')}</li>
+                                    <li><code>wp_consent.statistics</code> - {__('"granted" or "denied", also available for functional, preferences, statistics_anonymous and marketing', 'openmost-site-kit')}</li>
+                                </ul>
+                                {!settings.wpConsentApi.type && <ConsentTypeHint />}
+                            </Notice>
+                        )}
                     </CardBody>
                 </Card>
             )}

@@ -93,6 +93,13 @@ final class WordPressSite {
         $this->flag( 'esi-forced', $forced ? '1' : null );
     }
 
+    /**
+     * Fake WP Consent API with this consent type ('' = no banner), null = plugin not active.
+     */
+    public function set_consent_api( ?string $type ): void {
+        $this->flag( 'consent-api', $type );
+    }
+
     public function set_dropin( bool $installed ): void {
         $this->flag( 'dropin', $installed ? '1' : null );
     }
