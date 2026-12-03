@@ -20,6 +20,8 @@ final class AiBotCoreTest extends TestCase {
             'Claude'     => array( 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +Claude-User@anthropic.com)' ),
             'Perplexity' => array( 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)' ),
             'Mistral'    => array( 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MistralAI-User/1.0; +https://docs.mistral.ai/robots)' ),
+            'Gemini'     => array( 'Mozilla/5.0 (compatible; Gemini-Deep-Research; +https://gemini.google/overview/deep-research/)' ),
+            'Notebook'   => array( 'Mozilla/5.0 (compatible; Google-GeminiNotebook)' ),
             'NotebookLM' => array( 'Google-NotebookLM' ),
             'lowercase'  => array( 'chatgpt-user/1.0' ),
         );
@@ -35,6 +37,13 @@ final class AiBotCoreTest extends TestCase {
             'Chrome'    => array( 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36' ),
             'Googlebot' => array( 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' ),
             'empty'     => array( '' ),
+            // AI agents that Matomo does not store.
+            'GPTBot'      => array( 'Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)' ),
+            'GoogleAgent' => array( 'Mozilla/5.0 (compatible; GoogleAgent-Mariner)' ),
+            'Devin'       => array( 'Mozilla/5.0 (compatible; Devin/1.0)' ),
+            'NovaAct'     => array( 'Mozilla/5.0 (compatible; NovaAct/1.0)' ),
+            'Extended'    => array( 'Mozilla/5.0 (compatible; Google-Extended)' ),
+            'Vertex'      => array( 'Mozilla/5.0 (compatible; Google-CloudVertexBot)' ),
         );
     }
 

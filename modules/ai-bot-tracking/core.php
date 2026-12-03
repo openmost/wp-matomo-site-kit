@@ -15,26 +15,21 @@
 /**
  * User-Agent substrings of AI chatbots, matched case-insensitively.
  *
- * Same list as the official Matomo PHP tracker plus Google-NotebookLM from
- * the Matomo AI chatbot FAQ.
+ * Same list as BotDetector in Matomo, which discards the requests of any other
+ * agent.
  *
  * @since 2.4.0
  * @return string[]
  */
 function omsk_get_ai_bot_user_agents() {
     $user_agents = array(
-        'GPTBot',
         'ChatGPT-User',
         'MistralAI-User',
         'Gemini-Deep-Research',
         'Claude-User',
         'Perplexity-User',
-        'GoogleAgent',
+        'Google-GeminiNotebook',
         'Google-NotebookLM',
-        'Devin',
-        'NovaAct',
-        'Google-Extended',
-        'Google-CloudVertexBot',
     );
 
     if ( function_exists( 'apply_filters' ) ) {

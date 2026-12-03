@@ -188,6 +188,13 @@ final class AiBotTrackingTest extends TestCase {
         $this->assertCount( 1, $hits );
         $this->assertSame( '1', $hits[0]['params']['recMode'] );
 
+        // AI agents that Matomo does not store are neither chatbots nor visits.
+        self::$matomo->reset();
+        foreach ( array( 'GPTBot', 'GoogleAgent-Mariner', 'Devin', 'NovaAct', 'Google-Extended', 'Google-CloudVertexBot' ) as $name ) {
+            self::$site->get( '/', "Mozilla/5.0 (compatible; $name/1.0)" );
+        }
+        $this->assertSame( array(), self::$matomo->hits( 1, 1.5 ) );
+
         self::$matomo->reset();
         self::$site->get( '/', self::HUMAN );
 

@@ -261,7 +261,7 @@ Pages served from a page cache never reach the plugin. When the cache is served 
 
 = Which AI chatbots are detected? =
 
-GPTBot, ChatGPT-User, MistralAI-User, Gemini-Deep-Research, Claude-User, Perplexity-User, GoogleAgent, Google-NotebookLM, Devin, NovaAct, Google-Extended and Google-CloudVertexBot, the same list as the official Matomo PHP tracker. Developers can change it with the `omsk_ai_bot_user_agents` filter.
+ChatGPT-User, MistralAI-User, Gemini-Deep-Research, Claude-User, Perplexity-User, Google-GeminiNotebook and Google-NotebookLM, the same list as Matomo, which ignores any other agent. Developers can change it with the `omsk_ai_bot_user_agents` filter.
 
 = Can I use this with other analytics plugins? =
 

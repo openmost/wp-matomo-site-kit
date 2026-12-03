@@ -298,6 +298,10 @@ function omsk_is_bot() {
         'ruby/',
         'perl/',
         'php/',
+        'googleagent',
+        'google-extended',
+        'devin/',
+        'novaact',
     );
 
     foreach ( $bot_patterns as $pattern ) {
