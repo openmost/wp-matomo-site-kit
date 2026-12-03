@@ -3,7 +3,7 @@
 Contributors: Openmost
 Requires at least: 6.0
 Tested up to: 7.1.5
-Stable tag: 2.5.0
+Stable tag: 2.5.1
 Tags: matomo, connect, analytics, tracking, ecommerce, gdpr, google analytics alternative, web analytics
 Requires PHP: 8.2
 License: GPL-2.0-or-later
@@ -293,6 +293,14 @@ Contributions are welcome! Visit our [GitHub repository](https://github.com/open
 
 == Changelog ==
 
+= 2.5.1 =
+Release date: 2026-12-03
+
+**Fixed:**
+
+* AI chatbot detection uses the same list as Matomo. Google-GeminiNotebook, the new name of NotebookLM, is now detected: with server-side tracking, it was recorded as a human visit
+* AI agents that Matomo ignores (GPTBot, GoogleAgent, Devin, NovaAct, Google-Extended and Google-CloudVertexBot) are no longer sent, and still do not count as visits
+
 = 2.5.0 =
 Release date: 2026-12-03
 
@@ -464,6 +472,9 @@ Release date: 2023-05-17
 * Initial plugin release
 
 == Upgrade Notice ==
+
+= 2.5.1 =
+AI chatbot detection aligned with Matomo, Google-GeminiNotebook is now detected.
 
 = 2.5.0 =
 WP Consent API support. If that plugin is active and Consent Mode is on "Require Consent", Matomo now follows your consent banner, including server-side tracking.
