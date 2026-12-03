@@ -3,7 +3,7 @@
 Contributors: Openmost
 Requires at least: 6.0
 Tested up to: 7.1.5
-Stable tag: 2.5.1
+Stable tag: 2.5.2
 Tags: matomo, connect, analytics, tracking, ecommerce, gdpr, google analytics alternative, web analytics
 Requires PHP: 8.2
 License: GPL-2.0-or-later
@@ -293,6 +293,13 @@ Contributions are welcome! Visit our [GitHub repository](https://github.com/open
 
 == Changelog ==
 
+= 2.5.2 =
+Release date: 2026-12-03
+
+**Fixed:**
+
+* Matomo Cloud: the tracking code and the container now load when the CDN address of the embed code (cdn.matomo.cloud) or an http:// address was entered as the Matomo host. Existing settings are corrected automatically
+
 = 2.5.1 =
 Release date: 2026-12-03
 
@@ -472,6 +479,9 @@ Release date: 2023-05-17
 * Initial plugin release
 
 == Upgrade Notice ==
+
+= 2.5.2 =
+Matomo Cloud: fixes the tracking code when the CDN address was entered as the Matomo host.
 
 = 2.5.1 =
 AI chatbot detection aligned with Matomo, Google-GeminiNotebook is now detected.
