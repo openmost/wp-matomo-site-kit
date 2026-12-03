@@ -12,6 +12,8 @@
  * @since 2.4.0
  */
 
+require_once __DIR__ . '/../../includes/matomo-host.php';
+
 /**
  * User-Agent substrings of AI chatbots, matched case-insensitively.
  *
@@ -107,7 +109,7 @@ function omsk_get_ai_bot_tracking_config( $options ) {
         return null;
     }
 
-    $host    = isset( $options['omsk-matomo-host-field'] ) ? trim( (string) $options['omsk-matomo-host-field'] ) : '';
+    $host    = isset( $options['omsk-matomo-host-field'] ) ? omsk_normalize_matomo_host( $options['omsk-matomo-host-field'] ) : '';
     $id_site = isset( $options['omsk-matomo-idsite-field'] ) ? abs( (int) $options['omsk-matomo-idsite-field'] ) : 0;
 
     if ( '' === $host || 0 === $id_site ) {

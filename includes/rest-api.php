@@ -246,7 +246,7 @@ function omsk_rest_update_settings($request) {
     }
 
     $options = array(
-        'omsk-matomo-host-field'                        => untrailingslashit( trim( (string) $request->get_param('host') ) ),
+        'omsk-matomo-host-field'                        => omsk_normalize_matomo_host( $request->get_param('host') ),
         'omsk-matomo-idsite-field'                      => $request->get_param('idSite'),
         'omsk-matomo-idcontainer-field'                 => $request->get_param('idContainer'),
         'omsk-matomo-token-auth-field'                  => $token_auth,
@@ -414,7 +414,7 @@ function omsk_rest_matomo_proxy($request) {
  * Test Matomo connection
  */
 function omsk_rest_test_connection($request) {
-    $host = untrailingslashit( trim( (string) $request->get_param('host') ) );
+    $host = omsk_normalize_matomo_host( $request->get_param('host') );
     $token_auth = $request->get_param('tokenAuth');
     $id_site = $request->get_param('idSite');
 

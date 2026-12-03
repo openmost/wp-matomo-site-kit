@@ -11,6 +11,25 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
+require_once __DIR__ . '/matomo-host.php';
+
+add_filter( 'option_omsk-settings', 'omsk_normalize_stored_host' );
+
+/**
+ * Normalize the host on read, versions before 2.5.2 stored it as typed.
+ *
+ * @since 2.5.2
+ * @param mixed $options Value of the omsk-settings option.
+ * @return mixed
+ */
+function omsk_normalize_stored_host( $options ) {
+    if ( is_array( $options ) && isset( $options['omsk-matomo-host-field'] ) ) {
+        $options['omsk-matomo-host-field'] = omsk_normalize_matomo_host( $options['omsk-matomo-host-field'] );
+    }
+
+    return $options;
+}
+
 /**
  * Get cached plugin options. Avoids repeated get_option calls.
  *
