@@ -3,7 +3,8 @@
  * Tracking Code Injection Module
  *
  * Handles both Classic Matomo tracking and Tag Manager (MTM) tracking.
- * - Classic tracking: Supports consent mode options (requireConsent, requireCookieConsent).
+ * - Classic tracking: Supports consent mode options (requireConsent, requireCookieConsent,
+ *   requireConsentForRestrictedData for Matomo hybrid tracking).
  * - Tag Manager: GDPR options are managed in MTM UI. Two optional dataLayer pushes
  *   are provided for MTM triggers and variables:
  *     1. Config context: matomo.{host,site_id,container_id} + wordpress.environment.
@@ -302,7 +303,7 @@ function omsk_inject_mtm_code( $cdn_host, $id_container, $host, $id_site, $enabl
  * @param string      $host                    Matomo host URL.
  * @param string      $id_site                 Site ID.
  * @param string      $plan                    Plan type (cloud or on_premise).
- * @param string      $consent_mode            Consent mode (disabled, require_consent, require_cookie_consent).
+ * @param string      $consent_mode            Consent mode (disabled, require_consent, require_cookie_consent, hybrid).
  * @param string|null $user_id                 SHA256 hashed user ID or null.
  * @param bool        $enable_heartbeat_timer  Enable heartbeat timer for accurate time tracking.
  * @param int         $heartbeat_timer_delay   Heartbeat timer delay in seconds.
@@ -335,6 +336,8 @@ function omsk_inject_classic_code( $host, $id_site, $plan, $consent_mode = 'disa
       _paq.push(['requireConsent']);
       <?php elseif ( 'require_cookie_consent' === $consent_mode ) : ?>
       _paq.push(['requireCookieConsent']);
+      <?php elseif ( 'hybrid' === $consent_mode ) : ?>
+      _paq.push(['requireConsentForRestrictedData']);
       <?php endif; ?>
       <?php if ( $user_id ) : ?>
       _paq.push(['setUserId', '<?php echo esc_js( $user_id ); ?>']);

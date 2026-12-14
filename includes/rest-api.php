@@ -225,7 +225,7 @@ function omsk_rest_update_settings($request) {
 
     // Sanitize consent mode
     $consent_mode = $request->get_param('consentMode');
-    $valid_consent_modes = array('disabled', 'require_consent', 'require_cookie_consent');
+    $valid_consent_modes = array('disabled', 'require_consent', 'require_cookie_consent', 'hybrid');
     if (!in_array($consent_mode, $valid_consent_modes, true)) {
         $consent_mode = 'disabled';
     }

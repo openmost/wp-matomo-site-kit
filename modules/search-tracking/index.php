@@ -205,7 +205,7 @@ function omsk_track_search_server_side( $options ) {
     }
 
     try {
-        $tracker = new MatomoTracker( absint( $id_site ), $host );
+        $tracker = new OMSK_Matomo_Tracker( absint( $id_site ), $host );
 
         // Configure common visitor attributes (visitor ID, IP, UA, referrer, User ID).
         omsk_configure_tracker( $tracker, $token_auth, $enable_userid_tracking );

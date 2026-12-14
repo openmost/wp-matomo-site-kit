@@ -6,10 +6,11 @@
  * supports the API drives Matomo without custom code.
  *
  * - Classic JS: consent-bridge.js maps the API to the Matomo consent methods,
- *   when Consent Mode is "require_consent" or "require_cookie_consent".
+ *   when Consent Mode is "require_consent", "require_cookie_consent" or "hybrid".
  * - Tag Manager: consent-bridge.js pushes `cmp_ready` and `cmp_update` events
  *   with the state of every category to `_mtm`, the container decides.
- * - Server-Side PHP: no visit is sent before consent with "require_consent".
+ * - Server-Side PHP: no visit is sent before consent with "require_consent". With
+ *   "hybrid", every visit is sent and the ones of consenting visitors carry `consent=1`.
  *
  * The API answers "consent given" when no banner declares a consent type.
  * Site Kit is stricter: an administrator who chose to require consent gets no
@@ -80,7 +81,7 @@ function omsk_consent_api_tracking_method( $options ) {
  *
  * @since 2.5.0
  * @param array $options Plugin options.
- * @return string 'disabled', 'require_consent' or 'require_cookie_consent'.
+ * @return string 'disabled', 'require_consent', 'require_cookie_consent' or 'hybrid'.
  */
 function omsk_consent_api_mode( $options ) {
     return isset( $options['omsk-matomo-consent-mode-field'] ) ? (string) $options['omsk-matomo-consent-mode-field'] : 'disabled';
@@ -101,7 +102,7 @@ function omsk_consent_api_is_registered() {
         case 'classic':
             return 'disabled' !== omsk_consent_api_mode( $options );
         case 'server':
-            return 'require_consent' === omsk_consent_api_mode( $options );
+            return in_array( omsk_consent_api_mode( $options ), array( 'require_consent', 'hybrid' ), true );
         default:
             return true;
     }
@@ -142,6 +143,24 @@ function omsk_consent_api_visitor_consented() {
 function omsk_consent_allows_server_tracking( $options ) {
     if ( 'require_consent' !== omsk_consent_api_mode( $options ) || ! omsk_consent_api_is_active() ) {
         return true;
+    }
+
+    return omsk_consent_api_visitor_consented();
+}
+
+/**
+ * Whether a server-side request reports consent to Matomo hybrid tracking (`consent=1`).
+ *
+ * Without WP Consent API the choice of the visitor is unknown, so visits stay
+ * under the consent exemption.
+ *
+ * @since 2.6.0
+ * @param array $options Plugin options.
+ * @return bool
+ */
+function omsk_consent_server_request_has_consent( $options ) {
+    if ( 'hybrid' !== omsk_consent_api_mode( $options ) || ! omsk_consent_api_is_active() ) {
+        return false;
     }
 
     return omsk_consent_api_visitor_consented();
@@ -243,7 +262,7 @@ function omsk_consent_api_register_cookies() {
 
     $mode = omsk_consent_api_mode( $options );
 
-    if ( 'require_consent' === $mode ) {
+    if ( 'require_consent' === $mode || 'hybrid' === $mode ) {
         wp_add_cookie_info( 'mtm_consent', 'Matomo', 'functional', __( 'Same as the consent choice', 'openmost-site-kit' ), __( 'Remember that the visitor accepted analytics', 'openmost-site-kit' ) );
     } elseif ( 'require_cookie_consent' === $mode ) {
         wp_add_cookie_info( 'mtm_cookie_consent', 'Matomo', 'functional', __( 'Same as the consent choice', 'openmost-site-kit' ), __( 'Remember that the visitor accepted analytics cookies', 'openmost-site-kit' ) );

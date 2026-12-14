@@ -78,6 +78,47 @@ final class ConsentApiTest extends TestCase {
         $this->assertCount( $expected, self::$matomo->hits( $expected ) );
     }
 
+    public static function server_hybrid_cases(): array {
+        return array(
+            'no API, exempt visit'       => array( null, array(), false ),
+            'opt-in, no choice yet'      => array( 'optin', array(), false ),
+            'opt-in, accepted'           => array( 'optin', self::ALLOW, true ),
+            'opt-in, refused'            => array( 'optin', self::DENY, false ),
+            'no consent type, accepted'  => array( '', self::ALLOW, true ),
+        );
+    }
+
+    #[DataProvider( 'server_hybrid_cases' )]
+    public function test_server_hybrid_tracks_everyone_and_reports_consent( ?string $type, array $cookies, bool $consented ): void {
+        $this->configure( 'server', 'hybrid', $type );
+
+        self::$site->get( '/', self::HUMAN, $cookies );
+        $hits = self::$matomo->hits( 1 );
+        $this->assertCount( 1, $hits );
+        $this->assertSame( $consented, '1' === ( $hits[0]['params']['consent'] ?? null ) );
+
+        self::$matomo->reset();
+        self::$site->get( '/?s=hello', self::HUMAN, $cookies );
+        $hits = self::$matomo->hits( 1 );
+        $this->assertCount( 1, $hits );
+        $this->assertSame( $consented, '1' === ( $hits[0]['params']['consent'] ?? null ) );
+    }
+
+    public static function classic_bridge_modes(): array {
+        return array(
+            'require consent'        => array( 'require_consent' ),
+            'require cookie consent' => array( 'require_cookie_consent' ),
+            'hybrid'                 => array( 'hybrid' ),
+        );
+    }
+
+    #[DataProvider( 'classic_bridge_modes' )]
+    public function test_classic_consent_modes_follow_the_api( string $mode ): void {
+        $this->configure( 'classic', $mode, 'optin' );
+
+        $this->assertStringContainsString( 'window.omskConsent = {"method":"classic","mode":"' . $mode . '","category":"statistics"};', self::$site->get( '/', self::HUMAN )['body'] );
+    }
+
     public function test_classic_loads_the_bridge_after_the_api(): void {
         $this->configure( 'classic', 'require_consent', 'optin' );
 
@@ -86,6 +127,18 @@ final class ConsentApiTest extends TestCase {
         $this->assertStringContainsString( 'window.omskConsent = {"method":"classic","mode":"require_consent","category":"statistics"};', $body );
         $this->assertStringContainsString( 'modules/consent-api/consent-bridge.js', $body );
         $this->assertLessThan( strpos( $body, 'consent-bridge.js' ), strpos( $body, '/wp-consent-api.js' ) );
+    }
+
+    public function test_hybrid_mode_requires_consent_for_restricted_data_only(): void {
+        $this->configure( 'classic', 'hybrid', 'optin' );
+
+        $body = self::$site->get( '/', self::HUMAN )['body'];
+
+        $this->assertStringContainsString( "_paq.push(['requireConsentForRestrictedData']);", $body );
+        $this->assertStringNotContainsString( "_paq.push(['requireConsent']);", $body );
+        $this->assertStringNotContainsString( "_paq.push(['requireCookieConsent']);", $body );
+        $this->assertLessThan( strpos( $body, "_paq.push(['trackPageView']);" ), strpos( $body, 'requireConsentForRestrictedData' ) );
+        $this->assertStringContainsString( 'window.omskConsent = {"method":"classic","mode":"hybrid","category":"statistics"};', $body );
     }
 
     public function test_no_bridge_without_the_api_or_the_consent_mode(): void {
@@ -106,6 +159,7 @@ final class ConsentApiTest extends TestCase {
         return array(
             'classic, no consent mode'       => array( 'classic', 'disabled', null, true ),
             'classic, cookie consent'        => array( 'classic', 'require_cookie_consent', 'optin', true ),
+            'classic, hybrid'                => array( 'classic', 'hybrid', 'optin', true ),
             'classic, consent without API'   => array( 'classic', 'require_consent', null, false ),
             'Tag Manager without API'        => array( 'mtm', 'disabled', null, true ),
             'Tag Manager, opt-in'            => array( 'mtm', 'disabled', 'optin', false ),

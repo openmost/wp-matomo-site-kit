@@ -1,7 +1,8 @@
 /**
  * Passes the WP Consent API state to Matomo.
  *
- * Classic tracking: calls the Matomo consent methods on `_paq`.
+ * Classic tracking: calls the Matomo consent methods on `_paq`. Hybrid tracking
+ * uses the same methods as "require_consent", a refusal keeps the exempt measurement.
  * Tag Manager: pushes `cmp_ready` then `cmp_update` events to `_mtm`.
  */
 ( function () {

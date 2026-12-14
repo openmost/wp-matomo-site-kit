@@ -154,7 +154,7 @@ class OMSK_WooCommerce_Tracking
             return null;
         }
 
-        $tracker = new MatomoTracker((int) $idSite, $host);
+        $tracker = new OMSK_Matomo_Tracker((int) $idSite, $host);
         $enableUserIdTracking = !empty($this->options['omsk-matomo-enable-userid-tracking-field']);
 
         // Configure common visitor attributes (visitor ID, IP, UA, referrer, User ID).

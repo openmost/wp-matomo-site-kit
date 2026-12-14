@@ -20,6 +20,35 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Include the Matomo PHP Tracker.
 require_once __DIR__ . '/MatomoTracker.php';
 
+/**
+ * Matomo PHP Tracker that reports the visitor's consent on every request.
+ *
+ * Custom tracking parameters are cleared after each request, and the
+ * WooCommerce module reuses one tracker for several requests, so the
+ * `consent` parameter is added when each request URL is built.
+ *
+ * @since 2.6.0
+ */
+class OMSK_Matomo_Tracker extends MatomoTracker {
+
+    /**
+     * Whether the visitor consented to the data restricted by Matomo hybrid tracking.
+     *
+     * @var bool
+     */
+    public $omsk_consent_given = false;
+
+    /**
+     * @param int $idSite Site ID.
+     * @return string
+     */
+    protected function getRequest( int $idSite ): string {
+        $url = parent::getRequest( $idSite );
+
+        return $this->omsk_consent_given ? $url . '&consent=1' : $url;
+    }
+}
+
 // Hook into template_redirect for server-side tracking.
 add_action( 'template_redirect', 'omsk_server_side_track_pageview' );
 
@@ -89,7 +118,7 @@ function omsk_server_side_track_pageview() {
 
     try {
         // Initialize the Matomo Tracker.
-        $tracker = new MatomoTracker( absint( $id_site ), $host );
+        $tracker = new OMSK_Matomo_Tracker( absint( $id_site ), $host );
 
         // Configure common visitor attributes (visitor ID, IP, UA, referrer, User ID).
         omsk_configure_tracker( $tracker, $token_auth, $enable_userid_tracking );
@@ -159,6 +188,10 @@ function omsk_configure_tracker( $tracker, $token_auth = '', $enable_userid_trac
 
     // Disable cookies for server-side tracking (more privacy-friendly).
     $tracker->disableCookieSupport();
+
+    if ( $tracker instanceof OMSK_Matomo_Tracker ) {
+        $tracker->omsk_consent_given = omsk_consent_server_request_has_consent( (array) get_option( 'omsk-settings', array() ) );
+    }
 
     // Set a deterministic visitor ID so all hits belong to the same visit.
     $tracker->setVisitorId( omsk_get_visitor_id() );

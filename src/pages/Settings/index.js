@@ -284,12 +284,21 @@ const ConsentModeCard = ({ settings, isServer, onChange }) => {
                             ...(isServer ? [] : [
                                 { label: __('Require Cookie Consent - Wait for cookie consent', 'openmost-site-kit'), value: 'require_cookie_consent' },
                             ]),
+                            { label: __('Hybrid - Track everyone, restricted data only with consent', 'openmost-site-kit'), value: 'hybrid' },
                         ]}
                         help={__('Configure how the tracking code handles user consent for privacy compliance.', 'openmost-site-kit')}
                         __nextHasNoMarginBottom
                         __next40pxDefaultSize
                     />
                 </FormField>
+
+                {mode === 'hybrid' && (
+                    <Notice status="info" isDismissible={false} style={{ marginTop: '15px' }}>
+                        <p><strong>{__('Hybrid tracking', 'openmost-site-kit')}</strong></p>
+                        <p>{__('Visitors without consent are measured under the CNIL consent exemption. Campaigns, full referrers, User ID, device model and other restricted data are only kept for visitors who consent.', 'openmost-site-kit')}</p>
+                        <p>{__('Requires Matomo Cloud or Matomo On-Premise 6.1 or later. In Matomo, under Administration > Privacy > Compliance, enable the CNIL consent exemption then "Activate hybrid tracking", and leave "Force tracking without cookies" disabled, otherwise consent is ignored.', 'openmost-site-kit')}</p>
+                    </Notice>
+                )}
 
                 {active && mode === 'disabled' && (
                     <Notice status="warning" isDismissible={false} style={{ marginTop: '15px' }}>
@@ -307,7 +316,9 @@ const ConsentModeCard = ({ settings, isServer, onChange }) => {
 
                 {!active && mode !== 'disabled' && isServer && (
                     <Notice status="warning" isDismissible={false} style={{ marginTop: '15px' }}>
-                        {__('Server-side tracking needs the WP Consent API plugin and a compatible consent banner to know the choice of the visitor. Until WP Consent API is active, all visitors are tracked.', 'openmost-site-kit')}
+                        {mode === 'hybrid'
+                            ? __('Server-side tracking needs the WP Consent API plugin and a compatible consent banner to know the choice of the visitor. Until WP Consent API is active, every visit is measured under the consent exemption, without restricted data.', 'openmost-site-kit')
+                            : __('Server-side tracking needs the WP Consent API plugin and a compatible consent banner to know the choice of the visitor. Until WP Consent API is active, all visitors are tracked.', 'openmost-site-kit')}
                     </Notice>
                 )}
 
@@ -321,6 +332,14 @@ const ConsentModeCard = ({ settings, isServer, onChange }) => {
                                 ? "_paq.push(['rememberCookieConsentGiven']);"
                                 : "_paq.push(['rememberConsentGiven']);"}
                         </code>
+                        {mode === 'hybrid' && (
+                            <>
+                                <p style={{ marginTop: '10px' }}>{__('When consent is refused or withdrawn, call:', 'openmost-site-kit')}</p>
+                                <code style={{ display: 'block', padding: '10px', backgroundColor: '#f6f7f7', marginTop: '10px', borderRadius: '4px' }}>
+                                    {"_paq.push(['forgetConsentGiven']);"}
+                                </code>
+                            </>
+                        )}
                     </Notice>
                 )}
             </CardBody>

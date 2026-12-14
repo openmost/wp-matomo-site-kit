@@ -123,6 +123,13 @@ test( 'cookie consent mode uses the cookie methods', () => {
 	assert.deepEqual( p.calls.map( ( [ name ] ) => name ), [ 'rememberCookieConsentGiven', 'forgetCookieConsentGiven' ] );
 } );
 
+test( 'hybrid mode reports consent with the measurement consent methods', () => {
+	const p = page( { mode: 'hybrid' } );
+	p.choose( 'statistics', 'allow' );
+	p.choose( 'statistics', 'deny' );
+	assert.deepEqual( p.calls.map( ( [ name ] ) => name ), [ 'rememberConsentGiven', 'forgetConsentGiven' ] );
+} );
+
 test( 'Tag Manager gets the state on load, then one update per choice', async () => {
 	const p = page( { method: 'mtm', mode: 'disabled' } );
 	assert.equal( p.mtm.length, 1 );
