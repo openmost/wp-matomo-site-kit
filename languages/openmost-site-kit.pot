@@ -2,17 +2,17 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Matomo Site Kit 2.5.3\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/openmost-site-kit\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T10:43:13+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.13.0-alpha\n"
+"POT-Creation-Date: 2026-12-14T17:42:58+00:00\n"
+"Project-Id-Version: Matomo Site Kit 2.6.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/openmost-site-kit\n"
 "X-Domain: openmost-site-kit\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: openmost-site-kit.php:11
@@ -39,28 +39,28 @@ msgstr ""
 msgid "https://openmost.com"
 msgstr ""
 
-#: includes/helpers.php:90
+#: includes/helpers.php:109
 msgid "Matomo host or site ID not configured."
 msgstr ""
 
 #. translators: 1: HTTP status code, 2: response body excerpt.
-#: includes/helpers.php:145
+#: includes/helpers.php:164
 #, php-format
 msgid "Matomo returned HTTP %1$d: %2$s"
 msgstr ""
 
 #. translators: %s: response body excerpt.
-#: includes/helpers.php:161
+#: includes/helpers.php:180
 #, php-format
 msgid "Invalid JSON response from Matomo: %s"
 msgstr ""
 
-#: includes/helpers.php:169
+#: includes/helpers.php:188
 msgid "Matomo returned an error."
 msgstr ""
 
 #: includes/rest-api.php:284
-#: src/pages/Settings/index.js:1615
+#: src/pages/Settings/index.js:1634
 msgid "Settings saved successfully"
 msgstr ""
 
@@ -70,7 +70,7 @@ msgid "Failed to fetch data from Matomo"
 msgstr ""
 
 #: includes/rest-api.php:453
-#: src/pages/Settings/index.js:1644
+#: src/pages/Settings/index.js:1663
 msgid "Failed to connect to Matomo"
 msgstr ""
 
@@ -86,44 +86,44 @@ msgstr ""
 msgid "Invalid post ID"
 msgstr ""
 
-#: modules/consent-api/index.php:236
+#: modules/consent-api/index.php:255
 msgid "13 months"
 msgstr ""
 
-#: modules/consent-api/index.php:236
+#: modules/consent-api/index.php:255
 msgid "Recognize a returning visitor"
 msgstr ""
 
-#: modules/consent-api/index.php:236
+#: modules/consent-api/index.php:255
 msgid "Random visitor ID"
 msgstr ""
 
-#: modules/consent-api/index.php:237
+#: modules/consent-api/index.php:256
 msgid "30 minutes"
 msgstr ""
 
-#: modules/consent-api/index.php:237
+#: modules/consent-api/index.php:256
 msgid "Group the pages seen during the same visit"
 msgstr ""
 
-#: modules/consent-api/index.php:238
+#: modules/consent-api/index.php:257
 msgid "6 months"
 msgstr ""
 
-#: modules/consent-api/index.php:238
+#: modules/consent-api/index.php:257
 msgid "Remember the website or campaign that brought the visitor"
 msgstr ""
 
-#: modules/consent-api/index.php:247
-#: modules/consent-api/index.php:249
+#: modules/consent-api/index.php:266
+#: modules/consent-api/index.php:268
 msgid "Same as the consent choice"
 msgstr ""
 
-#: modules/consent-api/index.php:247
+#: modules/consent-api/index.php:266
 msgid "Remember that the visitor accepted analytics"
 msgstr ""
 
-#: modules/consent-api/index.php:249
+#: modules/consent-api/index.php:268
 msgid "Remember that the visitor accepted analytics cookies"
 msgstr ""
 
@@ -155,7 +155,7 @@ msgstr ""
 
 #: modules/settings/index.php:23
 #: modules/settings/index.php:24
-#: src/pages/Settings/index.js:1683
+#: src/pages/Settings/index.js:1702
 msgid "Settings"
 msgstr ""
 
@@ -424,116 +424,116 @@ msgid "Matomo is not configured. Please configure your Matomo instance in the se
 msgstr ""
 
 #: src/pages/Privacy/index.js:212
-#: src/pages/Settings/index.js:1341
+#: src/pages/Settings/index.js:1360
 msgid "Shortcode Builder"
 msgstr ""
 
 #: src/pages/Privacy/index.js:216
-#: src/pages/Settings/index.js:1345
+#: src/pages/Settings/index.js:1364
 msgid "Configure your opt-out form and generate the shortcode to add to your privacy policy page."
 msgstr ""
 
 #: src/pages/Privacy/index.js:220
-#: src/pages/Settings/index.js:1350
+#: src/pages/Settings/index.js:1369
 msgid "Language"
 msgstr ""
 
 #: src/pages/Privacy/index.js:224
-#: src/pages/Settings/index.js:1354
+#: src/pages/Settings/index.js:1373
 msgid "Auto (detect from Matomo)"
 msgstr ""
 
 #: src/pages/Privacy/index.js:225
-#: src/pages/Settings/index.js:1355
+#: src/pages/Settings/index.js:1374
 msgid "English"
 msgstr ""
 
 #: src/pages/Privacy/index.js:226
-#: src/pages/Settings/index.js:1356
+#: src/pages/Settings/index.js:1375
 msgid "French"
 msgstr ""
 
 #: src/pages/Privacy/index.js:227
-#: src/pages/Settings/index.js:1357
+#: src/pages/Settings/index.js:1376
 msgid "German"
 msgstr ""
 
 #: src/pages/Privacy/index.js:228
-#: src/pages/Settings/index.js:1358
+#: src/pages/Settings/index.js:1377
 msgid "Spanish"
 msgstr ""
 
 #: src/pages/Privacy/index.js:229
-#: src/pages/Settings/index.js:1359
+#: src/pages/Settings/index.js:1378
 msgid "Italian"
 msgstr ""
 
 #: src/pages/Privacy/index.js:230
-#: src/pages/Settings/index.js:1360
+#: src/pages/Settings/index.js:1379
 msgid "Portuguese"
 msgstr ""
 
 #: src/pages/Privacy/index.js:231
-#: src/pages/Settings/index.js:1361
+#: src/pages/Settings/index.js:1380
 msgid "Dutch"
 msgstr ""
 
 #: src/pages/Privacy/index.js:233
-#: src/pages/Settings/index.js:1363
+#: src/pages/Settings/index.js:1382
 msgid "Language for the opt-out form text"
 msgstr ""
 
 #: src/pages/Privacy/index.js:237
 #: src/pages/Privacy/index.js:347
-#: src/pages/Settings/index.js:1371
-#: src/pages/Settings/index.js:1524
+#: src/pages/Settings/index.js:1390
+#: src/pages/Settings/index.js:1543
 msgid "Show introduction text"
 msgstr ""
 
 #: src/pages/Privacy/index.js:240
-#: src/pages/Settings/index.js:1374
+#: src/pages/Settings/index.js:1393
 msgid "Display explanatory text before the opt-out checkbox"
 msgstr ""
 
 #: src/pages/Privacy/index.js:247
-#: src/pages/Settings/index.js:1437
+#: src/pages/Settings/index.js:1456
 msgid "Generated Shortcode:"
 msgstr ""
 
 #: src/pages/Privacy/index.js:250
 #: src/pages/Privacy/index.js:255
-#: src/pages/Settings/index.js:1441
-#: src/pages/Settings/index.js:1446
+#: src/pages/Settings/index.js:1460
+#: src/pages/Settings/index.js:1465
 msgid "Copied!"
 msgstr ""
 
 #: src/pages/Privacy/index.js:250
-#: src/pages/Settings/index.js:1441
+#: src/pages/Settings/index.js:1460
 msgid "Copy to clipboard"
 msgstr ""
 
 #: src/pages/Privacy/index.js:255
-#: src/pages/Settings/index.js:1446
+#: src/pages/Settings/index.js:1465
 msgid "Copy"
 msgstr ""
 
 #: src/pages/Privacy/index.js:272
-#: src/pages/Settings/index.js:1463
+#: src/pages/Settings/index.js:1482
 msgid "Copy this shortcode and paste it onto your cookie privacy policy page."
 msgstr ""
 
 #: src/pages/Privacy/index.js:280
-#: src/pages/Settings/index.js:1470
+#: src/pages/Settings/index.js:1489
 msgid "Live Preview"
 msgstr ""
 
 #: src/pages/Privacy/index.js:286
-#: src/pages/Settings/index.js:1476
+#: src/pages/Settings/index.js:1495
 msgid "This is how the opt-out form will appear on your site:"
 msgstr ""
 
 #: src/pages/Privacy/index.js:300
-#: src/pages/Settings/index.js:1489
+#: src/pages/Settings/index.js:1508
 msgid "The preview above is fully functional. You can test the opt-out functionality here."
 msgstr ""
 
@@ -558,42 +558,42 @@ msgid "Legacy shortcode (backward compatible)"
 msgstr ""
 
 #: src/pages/Privacy/index.js:328
-#: src/pages/Settings/index.js:1503
+#: src/pages/Settings/index.js:1522
 msgid "Shortcode Parameters"
 msgstr ""
 
 #: src/pages/Privacy/index.js:332
-#: src/pages/Settings/index.js:1509
+#: src/pages/Settings/index.js:1528
 msgid "Parameter"
 msgstr ""
 
 #: src/pages/Privacy/index.js:333
-#: src/pages/Settings/index.js:1510
+#: src/pages/Settings/index.js:1529
 msgid "Description"
 msgstr ""
 
 #: src/pages/Privacy/index.js:334
-#: src/pages/Settings/index.js:1511
+#: src/pages/Settings/index.js:1530
 msgid "Default"
 msgstr ""
 
 #: src/pages/Privacy/index.js:335
-#: src/pages/Settings/index.js:1512
+#: src/pages/Settings/index.js:1531
 msgid "Example"
 msgstr ""
 
 #: src/pages/Privacy/index.js:341
-#: src/pages/Settings/index.js:1518
+#: src/pages/Settings/index.js:1537
 msgid "Form language (en, fr, de, es, etc.)"
 msgstr ""
 
 #: src/pages/Privacy/index.js:353
-#: src/pages/Settings/index.js:1530
+#: src/pages/Settings/index.js:1549
 msgid "Background color (hex without #)"
 msgstr ""
 
 #: src/pages/Privacy/index.js:359
-#: src/pages/Settings/index.js:1536
+#: src/pages/Settings/index.js:1555
 msgid "Text color (hex without #)"
 msgstr ""
 
@@ -674,583 +674,607 @@ msgstr ""
 msgid "Require Cookie Consent - Wait for cookie consent"
 msgstr ""
 
-#: src/pages/Settings/index.js:288
+#: src/pages/Settings/index.js:287
+msgid "Hybrid - Track everyone, restricted data only with consent"
+msgstr ""
+
+#: src/pages/Settings/index.js:289
 msgid "Configure how the tracking code handles user consent for privacy compliance."
 msgstr ""
 
-#: src/pages/Settings/index.js:296
+#: src/pages/Settings/index.js:297
+msgid "Hybrid tracking"
+msgstr ""
+
+#: src/pages/Settings/index.js:298
+msgid "Visitors without consent are measured under the CNIL consent exemption. Campaigns, full referrers, User ID, device model and other restricted data are only kept for visitors who consent."
+msgstr ""
+
+#: src/pages/Settings/index.js:299
+msgid "Requires Matomo Cloud or Matomo On-Premise 6.1 or later. In Matomo, under Administration > Privacy > Compliance, enable the CNIL consent exemption then \"Activate hybrid tracking\", and leave \"Force tracking without cookies\" disabled, otherwise consent is ignored."
+msgstr ""
+
+#: src/pages/Settings/index.js:305
 msgid "WP Consent API is active, but Matomo ignores your consent banner while Consent Mode is disabled."
 msgstr ""
 
-#: src/pages/Settings/index.js:302
-#: src/pages/Settings/index.js:686
+#: src/pages/Settings/index.js:311
+#: src/pages/Settings/index.js:705
 msgid "WP Consent API detected"
 msgstr ""
 
-#: src/pages/Settings/index.js:303
+#: src/pages/Settings/index.js:312
 msgid "Matomo follows the \"statistics\" category of your consent banner, no code is needed."
 msgstr ""
 
-#: src/pages/Settings/index.js:310
+#: src/pages/Settings/index.js:320
+msgid "Server-side tracking needs the WP Consent API plugin and a compatible consent banner to know the choice of the visitor. Until WP Consent API is active, every visit is measured under the consent exemption, without restricted data."
+msgstr ""
+
+#: src/pages/Settings/index.js:321
 msgid "Server-side tracking needs the WP Consent API plugin and a compatible consent banner to know the choice of the visitor. Until WP Consent API is active, all visitors are tracked."
 msgstr ""
 
-#: src/pages/Settings/index.js:316
+#: src/pages/Settings/index.js:327
 msgid "How to use consent mode:"
 msgstr ""
 
-#: src/pages/Settings/index.js:317
+#: src/pages/Settings/index.js:328
 msgid "Install the WP Consent API plugin with a compatible consent banner, Matomo then follows the choice of the visitor automatically."
 msgstr ""
 
-#: src/pages/Settings/index.js:318
+#: src/pages/Settings/index.js:329
 msgid "Without it, when consent is given, call:"
 msgstr ""
 
-#: src/pages/Settings/index.js:392
+#: src/pages/Settings/index.js:337
+msgid "When consent is refused or withdrawn, call:"
+msgstr ""
+
+#: src/pages/Settings/index.js:411
 msgid "Tracking Method"
 msgstr ""
 
-#: src/pages/Settings/index.js:396
+#: src/pages/Settings/index.js:415
 msgid "Choose how you want to inject Matomo tracking code on your site."
 msgstr ""
 
-#: src/pages/Settings/index.js:399
+#: src/pages/Settings/index.js:418
 msgid "Classic JS: standard Matomo tracking, easiest setup. Tag Manager: advanced rules via MTM UI. Server-Side PHP: ad-blocker resistant, no client-side JavaScript."
 msgstr ""
 
-#: src/pages/Settings/index.js:409
+#: src/pages/Settings/index.js:428
 msgid "Are you sure?"
 msgstr ""
 
-#: src/pages/Settings/index.js:410
+#: src/pages/Settings/index.js:429
 msgid "Disabling tracking will stop all data collection. Click \"Disabled\" again to confirm."
 msgstr ""
 
-#: src/pages/Settings/index.js:420
+#: src/pages/Settings/index.js:439
 msgid "Classic Tracking Configuration"
 msgstr ""
 
-#: src/pages/Settings/index.js:424
+#: src/pages/Settings/index.js:443
 msgid "Configure the required settings for Classic Matomo tracking."
 msgstr ""
 
-#: src/pages/Settings/index.js:431
-#: src/pages/Settings/index.js:583
-#: src/pages/Settings/index.js:773
+#: src/pages/Settings/index.js:450
+#: src/pages/Settings/index.js:602
+#: src/pages/Settings/index.js:792
 msgid "Matomo Host"
 msgstr ""
 
-#: src/pages/Settings/index.js:438
-#: src/pages/Settings/index.js:590
-#: src/pages/Settings/index.js:641
-#: src/pages/Settings/index.js:780
+#: src/pages/Settings/index.js:457
+#: src/pages/Settings/index.js:609
+#: src/pages/Settings/index.js:660
+#: src/pages/Settings/index.js:799
 msgid "Your Matomo instance URL"
 msgstr ""
 
-#: src/pages/Settings/index.js:448
-#: src/pages/Settings/index.js:790
-#: src/pages/Settings/index.js:1103
+#: src/pages/Settings/index.js:467
+#: src/pages/Settings/index.js:809
+#: src/pages/Settings/index.js:1122
 msgid "Site ID"
 msgstr ""
 
-#: src/pages/Settings/index.js:456
-#: src/pages/Settings/index.js:798
+#: src/pages/Settings/index.js:475
+#: src/pages/Settings/index.js:817
 msgid "Your site ID in Matomo"
 msgstr ""
 
-#: src/pages/Settings/index.js:464
+#: src/pages/Settings/index.js:483
 msgid "Both Matomo Host and Site ID are required for Classic tracking to work."
 msgstr ""
 
-#: src/pages/Settings/index.js:484
+#: src/pages/Settings/index.js:503
 msgid "Heartbeat Timer"
 msgstr ""
 
-#: src/pages/Settings/index.js:489
+#: src/pages/Settings/index.js:508
 msgid "Enable Heartbeat Timer"
 msgstr ""
 
-#: src/pages/Settings/index.js:492
+#: src/pages/Settings/index.js:511
 msgid "Sends periodic pings to Matomo to accurately measure time spent on page."
 msgstr ""
 
-#: src/pages/Settings/index.js:500
+#: src/pages/Settings/index.js:519
 msgid "Heartbeat Delay (seconds)"
 msgstr ""
 
-#: src/pages/Settings/index.js:506
+#: src/pages/Settings/index.js:525
 msgid "Time between heartbeat pings (default: 15 seconds)"
 msgstr ""
 
-#: src/pages/Settings/index.js:520
-#: src/pages/Settings/index.js:704
-#: src/pages/Settings/index.js:845
+#: src/pages/Settings/index.js:539
+#: src/pages/Settings/index.js:723
+#: src/pages/Settings/index.js:864
 msgid "Site Search"
 msgstr ""
 
-#: src/pages/Settings/index.js:525
-#: src/pages/Settings/index.js:709
-#: src/pages/Settings/index.js:850
+#: src/pages/Settings/index.js:544
+#: src/pages/Settings/index.js:728
+#: src/pages/Settings/index.js:869
 msgid "Enable Site Search Tracking"
 msgstr ""
 
-#: src/pages/Settings/index.js:528
+#: src/pages/Settings/index.js:547
 msgid "Track internal site searches performed by visitors."
 msgstr ""
 
-#: src/pages/Settings/index.js:535
+#: src/pages/Settings/index.js:554
 msgid "WordPress searches will be automatically tracked with search keyword, category, and result count."
 msgstr ""
 
-#: src/pages/Settings/index.js:546
-#: src/pages/Settings/index.js:736
-#: src/pages/Settings/index.js:871
+#: src/pages/Settings/index.js:565
+#: src/pages/Settings/index.js:755
+#: src/pages/Settings/index.js:890
 msgid "WooCommerce Ecommerce"
 msgstr ""
 
-#: src/pages/Settings/index.js:551
-#: src/pages/Settings/index.js:741
-#: src/pages/Settings/index.js:876
+#: src/pages/Settings/index.js:570
+#: src/pages/Settings/index.js:760
+#: src/pages/Settings/index.js:895
 msgid "Enable Ecommerce Tracking"
 msgstr ""
 
-#: src/pages/Settings/index.js:554
+#: src/pages/Settings/index.js:573
 msgid "Track product views, cart actions, and purchases via _paq commands."
 msgstr ""
 
-#: src/pages/Settings/index.js:561
+#: src/pages/Settings/index.js:580
 msgid "Ecommerce events will be tracked using the Matomo JavaScript tracker. Requires WooCommerce to be active."
 msgstr ""
 
-#: src/pages/Settings/index.js:572
+#: src/pages/Settings/index.js:591
 msgid "Tag Manager Configuration"
 msgstr ""
 
-#: src/pages/Settings/index.js:576
+#: src/pages/Settings/index.js:595
 msgid "Configure the required settings for Matomo Tag Manager."
 msgstr ""
 
-#: src/pages/Settings/index.js:600
+#: src/pages/Settings/index.js:619
 msgid "Container ID"
 msgstr ""
 
-#: src/pages/Settings/index.js:607
+#: src/pages/Settings/index.js:626
 msgid "Your Tag Manager container ID"
 msgstr ""
 
-#: src/pages/Settings/index.js:615
+#: src/pages/Settings/index.js:634
 msgid "Both Matomo Host and Container ID are required for Tag Manager to work."
 msgstr ""
 
-#: src/pages/Settings/index.js:623
+#: src/pages/Settings/index.js:642
 msgid "Push config context to dataLayer"
 msgstr ""
 
-#: src/pages/Settings/index.js:632
+#: src/pages/Settings/index.js:651
 msgid "Adds Matomo configuration to the dataLayer for use in MTM triggers."
 msgstr ""
 
-#: src/pages/Settings/index.js:639
-#: src/pages/Settings/index.js:663
+#: src/pages/Settings/index.js:658
+#: src/pages/Settings/index.js:682
 msgid "Available dataLayer variables:"
 msgstr ""
 
-#: src/pages/Settings/index.js:642
+#: src/pages/Settings/index.js:661
 msgid "Your site ID"
 msgstr ""
 
-#: src/pages/Settings/index.js:643
+#: src/pages/Settings/index.js:662
 msgid "Your container ID"
 msgstr ""
 
-#: src/pages/Settings/index.js:644
+#: src/pages/Settings/index.js:663
 msgid "WordPress environment"
 msgstr ""
 
-#: src/pages/Settings/index.js:653
+#: src/pages/Settings/index.js:672
 msgid "Push page context to dataLayer"
 msgstr ""
 
-#: src/pages/Settings/index.js:656
+#: src/pages/Settings/index.js:675
 msgid "Adds the current page type and taxonomy terms to the dataLayer for use in MTM triggers."
 msgstr ""
 
-#: src/pages/Settings/index.js:665
+#: src/pages/Settings/index.js:684
 msgid "Current page type: home, blog, search, error_404, author, <post_type>, archive_<post_type>, archive_<taxonomy>, archive_date, archive"
 msgstr ""
 
-#: src/pages/Settings/index.js:666
+#: src/pages/Settings/index.js:685
 msgid "Singular human-readable label of the current post type (e.g. \"Article\", \"Page\")"
 msgstr ""
 
-#: src/pages/Settings/index.js:667
+#: src/pages/Settings/index.js:686
 msgid "Post ID on singular pages"
 msgstr ""
 
-#: src/pages/Settings/index.js:668
+#: src/pages/Settings/index.js:687
 msgid "Current WordPress locale (e.g. fr_FR)"
 msgstr ""
 
-#: src/pages/Settings/index.js:669
+#: src/pages/Settings/index.js:688
 msgid "\"logged_in\" or \"logged_out\""
 msgstr ""
 
-#: src/pages/Settings/index.js:670
+#: src/pages/Settings/index.js:689
 msgid "Category name(s) on posts or the category archive"
 msgstr ""
 
-#: src/pages/Settings/index.js:671
+#: src/pages/Settings/index.js:690
 msgid "Tag name(s) on posts or the tag archive"
 msgstr ""
 
-#: src/pages/Settings/index.js:672
+#: src/pages/Settings/index.js:691
 msgid "Custom taxonomy slug with the term name(s) (comma separated)"
 msgstr ""
 
-#: src/pages/Settings/index.js:673
+#: src/pages/Settings/index.js:692
 msgid "Author display name on author archives"
 msgstr ""
 
-#: src/pages/Settings/index.js:674
+#: src/pages/Settings/index.js:693
 msgid "SHA256 hashed user email (if User ID tracking is enabled)"
 msgstr ""
 
-#: src/pages/Settings/index.js:675
+#: src/pages/Settings/index.js:694
 msgid "Primary role of the logged-in user (if User ID tracking is enabled)"
 msgstr ""
 
-#: src/pages/Settings/index.js:681
+#: src/pages/Settings/index.js:700
 msgid "Privacy consent options are managed directly in the Matomo Tag Manager UI."
 msgstr ""
 
-#: src/pages/Settings/index.js:687
+#: src/pages/Settings/index.js:706
 msgid "The choice made in your consent banner is pushed to the dataLayer. Fire your Matomo tag on these events when the category is \"granted\":"
 msgstr ""
 
-#: src/pages/Settings/index.js:689
+#: src/pages/Settings/index.js:708
 msgid "Consent state known on page load"
 msgstr ""
 
-#: src/pages/Settings/index.js:690
+#: src/pages/Settings/index.js:709
 msgid "The visitor changed their choice on the page"
 msgstr ""
 
-#: src/pages/Settings/index.js:691
+#: src/pages/Settings/index.js:710
 msgid "\"granted\" or \"denied\", also available for functional, preferences, statistics_anonymous and marketing"
 msgstr ""
 
-#: src/pages/Settings/index.js:712
+#: src/pages/Settings/index.js:731
 msgid "Push site search events to the _mtm dataLayer."
 msgstr ""
 
-#: src/pages/Settings/index.js:719
+#: src/pages/Settings/index.js:738
 msgid "Search events will be pushed to _mtm with:"
 msgstr ""
 
-#: src/pages/Settings/index.js:722
+#: src/pages/Settings/index.js:741
 msgid "Search keyword"
 msgstr ""
 
-#: src/pages/Settings/index.js:723
+#: src/pages/Settings/index.js:742
 msgid "Search category (if applicable)"
 msgstr ""
 
-#: src/pages/Settings/index.js:724
+#: src/pages/Settings/index.js:743
 msgid "Number of results"
 msgstr ""
 
-#: src/pages/Settings/index.js:744
+#: src/pages/Settings/index.js:763
 msgid "Push product views, cart actions, and purchases to _mtm dataLayer (GA4 format)."
 msgstr ""
 
-#: src/pages/Settings/index.js:751
+#: src/pages/Settings/index.js:770
 msgid "Ecommerce events will be pushed to the _mtm dataLayer in GA4 format. Requires WooCommerce to be active."
 msgstr ""
 
-#: src/pages/Settings/index.js:762
+#: src/pages/Settings/index.js:781
 msgid "Server-Side Tracking Configuration"
 msgstr ""
 
-#: src/pages/Settings/index.js:766
+#: src/pages/Settings/index.js:785
 msgid "Configure the required settings for Server-Side PHP tracking."
 msgstr ""
 
-#: src/pages/Settings/index.js:808
-#: src/pages/Settings/index.js:1121
+#: src/pages/Settings/index.js:827
+#: src/pages/Settings/index.js:1140
 msgid "Auth Token"
 msgstr ""
 
-#: src/pages/Settings/index.js:812
-#: src/pages/Settings/index.js:1124
+#: src/pages/Settings/index.js:831
+#: src/pages/Settings/index.js:1143
 msgid "Saved"
 msgstr ""
 
-#: src/pages/Settings/index.js:820
-#: src/pages/Settings/index.js:1132
+#: src/pages/Settings/index.js:839
+#: src/pages/Settings/index.js:1151
 msgid "Token saved — enter a new value to replace"
 msgstr ""
 
-#: src/pages/Settings/index.js:821
+#: src/pages/Settings/index.js:840
 msgid "Required for IP geolocation and visitor recognition."
 msgstr ""
 
-#: src/pages/Settings/index.js:834
+#: src/pages/Settings/index.js:853
 msgid "Matomo Host, Site ID, and Auth Token are all required for Server-Side tracking to work correctly."
 msgstr ""
 
-#: src/pages/Settings/index.js:853
+#: src/pages/Settings/index.js:872
 msgid "Track internal site searches server-side. Ad-blocker resistant."
 msgstr ""
 
-#: src/pages/Settings/index.js:860
+#: src/pages/Settings/index.js:879
 msgid "WordPress searches will be tracked server-side with search keyword, category, and result count using the Matomo PHP tracker."
 msgstr ""
 
-#: src/pages/Settings/index.js:879
+#: src/pages/Settings/index.js:898
 msgid "Track product views, cart actions, and purchases via PHP. Ad-blocker resistant."
 msgstr ""
 
-#: src/pages/Settings/index.js:886
+#: src/pages/Settings/index.js:905
 msgid "Ecommerce events will be tracked server-side using the Matomo PHP tracker. Cannot be blocked by ad blockers. Requires WooCommerce to be active."
 msgstr ""
 
-#: src/pages/Settings/index.js:897
+#: src/pages/Settings/index.js:916
 msgid "AI Chatbot Tracking"
 msgstr ""
 
-#: src/pages/Settings/index.js:902
+#: src/pages/Settings/index.js:921
 msgid "Track AI chatbot requests"
 msgstr ""
 
-#: src/pages/Settings/index.js:905
+#: src/pages/Settings/index.js:924
 msgid "Records pages fetched by AI chatbots (ChatGPT, Claude, Perplexity, Gemini, Mistral...) in the AI Chatbots reports of Matomo. Requires Matomo 5.7.0 or later. Uncheck it if AI chatbots are already tracked at the CDN level (Cloudflare Worker, Amazon CloudFront), otherwise they are counted twice."
 msgstr ""
 
-#: src/pages/Settings/index.js:913
+#: src/pages/Settings/index.js:932
 msgid "AI chatbots do not run JavaScript, so WordPress detects them by User-Agent and sends a server-side bot request (recMode=1, source \"WordPress\") whatever tracking method you use. These requests create no visit, no cookie and need no Auth Token."
 msgstr ""
 
-#: src/pages/Settings/index.js:917
+#: src/pages/Settings/index.js:936
 msgid "Classic tracking also sends recMode=2, so AI agents that do run JavaScript are classified by Matomo and are not counted twice."
 msgstr ""
 
-#: src/pages/Settings/index.js:926
+#: src/pages/Settings/index.js:945
 msgid "Page cache detected and the AI chatbot drop-in is loaded from wp-config.php: cached pages are tracked too."
 msgstr ""
 
-#: src/pages/Settings/index.js:931
+#: src/pages/Settings/index.js:950
 msgid "A page cache is active (WP_CACHE). Pages served from the cache never reach the plugin, so AI chatbots reading them are not tracked. Add these lines to wp-config.php, just before the line that loads wp-settings.php:"
 msgstr ""
 
-#: src/pages/Settings/index.js:937
+#: src/pages/Settings/index.js:956
 msgid "This covers caches served by PHP (WP Super Cache simple mode, W3 Total Cache Disk: Basic, WP Rocket PHP fallback...). Caches served by .htaccess rewrite rules (WP Super Cache expert mode, W3 Total Cache Disk: Enhanced) or by a CDN bypass PHP entirely: use ESI below or the Matomo Cloudflare Worker / CloudFront integration and uncheck this option."
 msgstr ""
 
-#: src/pages/Settings/index.js:946
+#: src/pages/Settings/index.js:965
 msgid "Track cached pages through ESI (LiteSpeed)"
 msgstr ""
 
-#: src/pages/Settings/index.js:951
+#: src/pages/Settings/index.js:970
 msgid "Pages carry an ESI include evaluated on every request by LiteSpeed, and the chatbot request is sent from it. Use it when LiteSpeed Cache serves your pages."
 msgstr ""
 
 #. translators: %s: web server name, e.g. Apache/2.4.65
-#: src/pages/Settings/index.js:954
+#: src/pages/Settings/index.js:973
 #, js-format
 msgid "Not available: your web server (%s) does not process ESI, only LiteSpeed does. AI chatbots are tracked directly instead. Behind a CDN that evaluates ESI (Fastly, Akamai), add define( 'OMSK_AI_BOT_ESI', true ); to wp-config.php."
 msgstr ""
 
-#: src/pages/Settings/index.js:955
+#: src/pages/Settings/index.js:974
 msgid "unknown"
 msgstr ""
 
-#: src/pages/Settings/index.js:964
+#: src/pages/Settings/index.js:983
 msgid "LiteSpeed Cache is active: enable ESI above so that pages served from its cache are tracked."
 msgstr ""
 
-#: src/pages/Settings/index.js:975
+#: src/pages/Settings/index.js:994
 msgid "User ID Tracking"
 msgstr ""
 
-#: src/pages/Settings/index.js:980
+#: src/pages/Settings/index.js:999
 msgid "Enable User ID tracking"
 msgstr ""
 
-#: src/pages/Settings/index.js:983
+#: src/pages/Settings/index.js:1002
 msgid "Track logged-in users with a SHA256 hash of their email address."
 msgstr ""
 
-#: src/pages/Settings/index.js:990
+#: src/pages/Settings/index.js:1009
 msgid "Cookie consent required"
 msgstr ""
 
-#: src/pages/Settings/index.js:992
+#: src/pages/Settings/index.js:1011
 msgid "User ID tracking requires cookie consent from your visitors. Ensure your consent management solution is configured to obtain consent before enabling this feature."
 msgstr ""
 
-#: src/pages/Settings/index.js:996
+#: src/pages/Settings/index.js:1015
 msgid "The user ID will be available in the dataLayer as"
 msgstr ""
 
-#: src/pages/Settings/index.js:1009
+#: src/pages/Settings/index.js:1028
 msgid "Exclude Tracking by User Role"
 msgstr ""
 
-#: src/pages/Settings/index.js:1013
+#: src/pages/Settings/index.js:1032
 msgid "Select user roles that should not be tracked."
 msgstr ""
 
-#: src/pages/Settings/index.js:1049
-#: src/pages/Settings/index.js:1259
+#: src/pages/Settings/index.js:1068
+#: src/pages/Settings/index.js:1278
 msgid "Saving..."
 msgstr ""
 
-#: src/pages/Settings/index.js:1049
-#: src/pages/Settings/index.js:1259
+#: src/pages/Settings/index.js:1068
+#: src/pages/Settings/index.js:1278
 msgid "Save Settings"
 msgstr ""
 
-#: src/pages/Settings/index.js:1092
+#: src/pages/Settings/index.js:1111
 msgid "WordPress Dashboard"
 msgstr ""
 
-#: src/pages/Settings/index.js:1096
+#: src/pages/Settings/index.js:1115
 msgid "Enable the Matomo analytics dashboard within WordPress admin."
 msgstr ""
 
-#: src/pages/Settings/index.js:1111
+#: src/pages/Settings/index.js:1130
 msgid "Your site ID in Matomo. Shared with the Tracking configuration — editing it here updates it there too."
 msgstr ""
 
-#: src/pages/Settings/index.js:1133
+#: src/pages/Settings/index.js:1152
 msgid "Required to fetch analytics data. Find this in Matomo under Administration > Personal > Security > Auth tokens."
 msgstr ""
 
-#: src/pages/Settings/index.js:1146
+#: src/pages/Settings/index.js:1165
 msgid "A Site ID is required for the dashboard to fetch analytics data."
 msgstr ""
 
-#: src/pages/Settings/index.js:1158
+#: src/pages/Settings/index.js:1177
 msgid "Testing..."
 msgstr ""
 
-#: src/pages/Settings/index.js:1158
+#: src/pages/Settings/index.js:1177
 msgid "Test Connection"
 msgstr ""
 
-#: src/pages/Settings/index.js:1168
+#: src/pages/Settings/index.js:1187
 msgid "Automatic Annotations"
 msgstr ""
 
-#: src/pages/Settings/index.js:1173
+#: src/pages/Settings/index.js:1192
 msgid "Enable Automatic Annotations"
 msgstr ""
 
-#: src/pages/Settings/index.js:1176
+#: src/pages/Settings/index.js:1195
 msgid "Automatically create annotations in Matomo when content is published."
 msgstr ""
 
-#: src/pages/Settings/index.js:1185
+#: src/pages/Settings/index.js:1204
 msgid "An Auth Token is required for automatic annotations to work."
 msgstr ""
 
-#: src/pages/Settings/index.js:1191
+#: src/pages/Settings/index.js:1210
 msgid "Select which post types should create annotations when published:"
 msgstr ""
 
-#: src/pages/Settings/index.js:1221
+#: src/pages/Settings/index.js:1240
 msgid "Annotation Format"
 msgstr ""
 
-#: src/pages/Settings/index.js:1224
+#: src/pages/Settings/index.js:1243
 msgid "Customize the annotation message using variables."
 msgstr ""
 
-#: src/pages/Settings/index.js:1231
+#: src/pages/Settings/index.js:1250
 msgid "Available variables:"
 msgstr ""
 
-#: src/pages/Settings/index.js:1233
+#: src/pages/Settings/index.js:1252
 msgid "Post type name (e.g., Post, Page, Product)"
 msgstr ""
 
-#: src/pages/Settings/index.js:1234
+#: src/pages/Settings/index.js:1253
 msgid "Post title"
 msgstr ""
 
-#: src/pages/Settings/index.js:1235
+#: src/pages/Settings/index.js:1254
 msgid "Post URL"
 msgstr ""
 
-#: src/pages/Settings/index.js:1236
+#: src/pages/Settings/index.js:1255
 msgid "Author display name"
 msgstr ""
 
-#: src/pages/Settings/index.js:1239
+#: src/pages/Settings/index.js:1258
 msgid "Example:"
 msgstr ""
 
-#: src/pages/Settings/index.js:1334
+#: src/pages/Settings/index.js:1353
 msgid "Matomo is not configured. Please configure your Matomo instance in the General tab first."
 msgstr ""
 
-#: src/pages/Settings/index.js:1381
+#: src/pages/Settings/index.js:1400
 msgid "Custom design"
 msgstr ""
 
-#: src/pages/Settings/index.js:1384
+#: src/pages/Settings/index.js:1403
 msgid "Customize colors and fonts of the opt-out form"
 msgstr ""
 
-#: src/pages/Settings/index.js:1399
+#: src/pages/Settings/index.js:1418
 msgid "Background Color"
 msgstr ""
 
-#: src/pages/Settings/index.js:1404
+#: src/pages/Settings/index.js:1423
 msgid "Font Color"
 msgstr ""
 
-#: src/pages/Settings/index.js:1412
+#: src/pages/Settings/index.js:1431
 msgid "Font Size"
 msgstr ""
 
-#: src/pages/Settings/index.js:1416
+#: src/pages/Settings/index.js:1435
 msgid "e.g., 12px, 14px, 1rem"
 msgstr ""
 
-#: src/pages/Settings/index.js:1421
+#: src/pages/Settings/index.js:1440
 msgid "Font Family"
 msgstr ""
 
-#: src/pages/Settings/index.js:1425
+#: src/pages/Settings/index.js:1444
 msgid "e.g., Arial, Helvetica, inherit"
 msgstr ""
 
-#: src/pages/Settings/index.js:1494
+#: src/pages/Settings/index.js:1513
 msgid "Configure Matomo in the General tab to see a live preview."
 msgstr ""
 
-#: src/pages/Settings/index.js:1600
+#: src/pages/Settings/index.js:1619
 msgid "Failed to load settings"
 msgstr ""
 
-#: src/pages/Settings/index.js:1620
+#: src/pages/Settings/index.js:1639
 msgid "Failed to save settings"
 msgstr ""
 
-#: src/pages/Settings/index.js:1639
+#: src/pages/Settings/index.js:1658
 msgid "Version"
 msgstr ""
 
-#: src/pages/Settings/index.js:1664
+#: src/pages/Settings/index.js:1683
 msgid "Tracking"
 msgstr ""
 
-#: src/pages/Settings/index.js:1670
+#: src/pages/Settings/index.js:1689
 msgid "Features"
 msgstr ""
 
-#: src/pages/Settings/index.js:1675
+#: src/pages/Settings/index.js:1694
 msgid "Privacy"
 msgstr ""

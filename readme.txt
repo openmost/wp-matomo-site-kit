@@ -2,8 +2,8 @@
 
 Contributors: Openmost
 Requires at least: 6.0
-Tested up to: 7.1.5
-Stable tag: 2.5.3
+Tested up to: 7.2
+Stable tag: 2.6.0
 Tags: matomo, connect, analytics, tracking, ecommerce, gdpr, google analytics alternative, web analytics
 Requires PHP: 8.2
 License: GPL-2.0-or-later
@@ -81,7 +81,7 @@ Choose the tracking method that best fits your needs:
 
 **Privacy & GDPR Compliance**
 
-* Consent mode options (requireConsent, requireCookieConsent)
+* Consent mode options (requireConsent, requireCookieConsent, hybrid tracking with requireConsentForRestrictedData on Matomo 6.1+ and Matomo Cloud)
 * Privacy opt-out shortcode [matomo_opt_out]
 * Server-side tracking for cookieless analytics
 * Exclude tracking by user role
@@ -161,7 +161,7 @@ Yes, Matomo is designed for privacy and can be configured for full GDPR complian
 
 Yes, if your banner supports the WP Consent API. Install the free [WP Consent API](https://wordpress.org/plugins/wp-consent-api/) plugin, then:
 
-* **Classic JavaScript** - choose "Require Consent" or "Require Cookie Consent" in Site Kit > Settings. Matomo follows the "statistics" category, no code is needed
+* **Classic JavaScript** - choose "Require Consent", "Require Cookie Consent" or "Hybrid" in Site Kit > Settings. Matomo follows the "statistics" category, no code is needed
 * **Server-Side PHP** - choose "Require Consent", no visit is sent before the visitor accepts.
 * **Tag Manager** - the state is pushed to the dataLayer with the events `cmp_ready` (page load) and `cmp_update` (new choice). Fire your Matomo tag on them when `wp_consent.statistics` equals `granted`
 
@@ -292,6 +292,18 @@ Contributions are welcome! Visit our [GitHub repository](https://github.com/open
 4. Settings - Privacy
 
 == Changelog ==
+
+= 2.6.0 =
+Release date: 2026-12-14
+
+**Added:**
+
+* Hybrid tracking consent mode (Matomo Cloud, Matomo On-Premise 6.1+): every visitor is measured under the CNIL consent exemption, campaigns, full referrers, User ID and other restricted data are kept only for visitors who consent. Classic tracking adds `requireConsentForRestrictedData`, server-side tracking sends `consent=1` for visitors who accepted
+* With WP Consent API, the hybrid mode follows the "statistics" category of the consent banner, in Classic and server-side tracking
+
+**Changed:**
+
+* Tested up to WordPress 7.2
 
 = 2.5.3 =
 Release date: 2026-12-03
@@ -486,6 +498,9 @@ Release date: 2023-05-17
 * Initial plugin release
 
 == Upgrade Notice ==
+
+= 2.6.0 =
+New hybrid tracking consent mode for Matomo Cloud and Matomo 6.1+, driven by WP Consent API.
 
 = 2.5.3 =
 Matomo Cloud: support for accounts on innocraft.cloud.
